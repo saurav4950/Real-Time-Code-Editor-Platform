@@ -1,0 +1,21 @@
+
+# Local configuration and generated files
+.env
+.env.local
+.env.*.local
+node_modules
+dist
+backend/target
+.m2
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf
