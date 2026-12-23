@@ -17,3 +17,4 @@ export const revokeInvitation = (id, inviteId) => api(`/api/workspaces/${id}/inv
 export const acceptInvitation = (token) => api(`/api/invitations/${token}/accept`, { method: 'POST' })
 export const getChat = (id) => api(`/api/workspaces/${id}/chat`)
 export const sendChat = (id, body) => api(`/api/workspaces/${id}/chat`, { method: 'POST', body: { body } })
+export const runCode = (id, language, code, stdin) => api(`/api/workspaces/${id}/run`, { method: 'POST', body: { language, code, stdin } })

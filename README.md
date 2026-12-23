@@ -30,3 +30,7 @@ The browser calls `http://localhost:8080` by default. Set `VITE_API_URL` in `.en
 ## Configuration
 
 Do not commit `.env.local` or production secrets. Set a unique `JWT_SECRET`, database credentials, and `FRONTEND_URL` for deployment. Update the CORS origin list in `backend/src/main/java/com/pairwise/api/WebConfig.java` for the deployed frontend domain.
+
+## Running code
+
+The workspace Run button supports C, C++, Java, JavaScript, and Python. The Spring Boot API submits source code and optional standard input to the hosted Judge0 CE runner (https://ce.judge0.com) with execution time, memory, and network limits. Source code and input leave this application and are processed by Judge0. Configure another compatible Judge0 endpoint with the backend EXECUTION_URL environment variable. The workspace must be running with an active backend connection to execute code.

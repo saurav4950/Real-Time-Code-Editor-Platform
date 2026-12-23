@@ -14,8 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RestController
 @RequestMapping("/api")
 public class ApiController {
-  private final JdbcTemplate db; private final PasswordEncoder passwords; private final TokenService tokens; private final CollaborationSocket socket;
-  ApiController(JdbcTemplate db, PasswordEncoder passwords, TokenService tokens, CollaborationSocket socket) { this.db=db; this.passwords=passwords; this.tokens=tokens; this.socket=socket; }
+  private final JdbcTemplate db; private final PasswordEncoder passwords; private final TokenService tokens; private final CollaborationSocket socket; private final CodeExecutionService codeExecution;
+  ApiController(JdbcTemplate db, PasswordEncoder passwords, TokenService tokens, CollaborationSocket socket, CodeExecutionService codeExecution) { this.db=db; this.passwords=passwords; this.tokens=tokens; this.socket=socket; this.codeExecution=codeExecution; }
   private UUID uid(Authentication a) { return (UUID)a.getPrincipal(); }
   private Map<String,Object> row(String sql, Object... args) { var rows=db.queryForList(sql,args); return rows.isEmpty()?null:rows.get(0); }
   private List<Map<String,Object>> rows(String sql,Object...args) { return db.queryForList(sql,args); }
@@ -90,4 +90,5 @@ public class ApiController {
   }
   @GetMapping("/workspaces/{id}/chat") public List<Map<String,Object>> chat(Authentication auth,@PathVariable UUID id) { member(id,uid(auth)); return rows("select c.id,c.workspace_id,c.sender_id,c.body,c.created_at,u.name as author_name from (select * from workspace_chat_messages where workspace_id=? order by created_at desc limit 100) c join app_users u on u.id=c.sender_id order by c.created_at",id); }
   @PostMapping("/workspaces/{id}/chat") public Map<String,Object> sendChat(Authentication auth,@PathVariable UUID id,@RequestBody Map<String,Object> body) { UUID me=uid(auth); member(id,me); String text=text(body,"body"); if(text.isBlank()||text.length()>2000) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Message must be 1 to 2000 characters."); UUID msg=UUID.randomUUID(); db.update("insert into workspace_chat_messages(id,workspace_id,sender_id,body) values(?,?,?,?)",msg,id,me,text); Map<String,Object> result=row("select c.id,c.workspace_id,c.sender_id,c.body,c.created_at,u.name as author_name from workspace_chat_messages c join app_users u on u.id=c.sender_id where c.id=?",msg); socket.broadcast(id,Map.of("type","chat_message","message",result)); return result; }
+  @PostMapping("/workspaces/{id}/run") public Map<String,Object> run(Authentication auth,@PathVariable UUID id,@RequestBody Map<String,Object> body) { member(id,uid(auth)); return codeExecution.run(text(body,"language"), body.get("code")==null?"":body.get("code").toString(), text(body,"stdin")); }
 }
