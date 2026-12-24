@@ -12,7 +12,7 @@ export async function api(path, options = {}) {
   try {
     response = await fetch(`${API_URL}${path}`, { ...options, headers, body: options.body === undefined ? undefined : JSON.stringify(options.body) })
   } catch {
-    throw new Error(`Could not reach the Pairwise API at ${API_URL}. Start the Spring Boot backend and check VITE_API_URL.`)
+    throw new Error(`Could not reach the CodeSync API at ${API_URL}. Start the Spring Boot backend and check VITE_API_URL.`)
   }
   const body = await response.json().catch(() => null)
   if (!response.ok) throw new Error(body?.detail || body?.message || `Request failed (${response.status}).`)

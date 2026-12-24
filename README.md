@@ -1,6 +1,6 @@
-# Pairwise collaborative editor
+# CodeSync collaborative editor
 
-Pairwise is a React/Vite frontend with a Spring Boot API and PostgreSQL database. InsForge is no longer used. The API provides password authentication, workspace data and permissions, invitations, chat, and WebSocket collaboration.
+CodeSync is a React/Vite frontend with a Spring Boot API and PostgreSQL database. InsForge is no longer used. The API provides password authentication, workspace data and permissions, invitations, chat, and WebSocket collaboration.
 
 ## Requirements
 

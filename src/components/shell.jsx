@@ -19,7 +19,7 @@ export function AppShell() {
   const title = location.pathname.startsWith('/workspaces/') ? 'Workspace' : 'Your workspaces'
   return <div className="app-shell">
     <aside className="sidebar">
-      <Link className="brand" to="/dashboard"><span className="brand-mark"><Code2 size={17} /></span>pairwise<span className="brand-dot">.</span></Link>
+      <Link className="brand" to="/dashboard"><span className="brand-mark"><Code2 size={17} /></span>CodeSync<span className="brand-dot">.</span></Link>
       <div className="sidebar-label">WORKSPACE</div>
       <NavLink to="/dashboard" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}><Code2 size={16} />All workspaces</NavLink>
       <div className="sidebar-label sidebar-lower">YOUR ACCOUNT</div>
@@ -31,7 +31,7 @@ export function AppShell() {
       </div>
     </aside>
     <main className="main-column">
-      <header className="topbar"><div className="crumb"><span>pairwise</span><span className="crumb-slash">/</span><b>{title}</b></div><div className="top-actions"><span className="status-pill"><span className="status-dot" /> Synced</span><Link className="top-avatar" to="/profile"><Avatar user={user} size="small" /></Link></div></header>
+      <header className="topbar"><div className="crumb"><span>CodeSync</span><span className="crumb-slash">/</span><b>{title}</b></div><div className="top-actions"><span className="status-pill"><span className="status-dot" /> Synced</span><Link className="top-avatar" to="/profile"><Avatar user={user} size="small" /></Link></div></header>
       <div className="page-content"><Outlet /></div>
     </main>
   </div>
